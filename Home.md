@@ -6,11 +6,13 @@ The point of the changes is to be able to use gas pricing in Quorum.
 ## Things we'll go over:
 
 * Activating gasPriced Transactions
-* Adding things to the txpool
+* Adding transactions to the txpool, and approving things in the txpool
 * Activating the gas price oracle also known as the GPO
 * Testing and debugging
 * Lifecycle of a transaction
 
+## Additional details
+For, the most part blockmakers didn't need changes Quorum did a pretty good job of leaving the base go packages for geth alone and separated from the things they added. Most of the work went in to making sure to revert the correct changes because our release version of quorum is based off an older version of quorum which is based on geth v1.5.0. Things that probably need looking in to are further decoupling Quorum changes from Geth in a way the two packages can still work. Most of the time spent on this project was getting the testing environment ready and set up as well as sifting through old commits of Quorum to find the changes that were made when gas pricing was first deactivated.
 
 ## TODO's
 Finish documentation
