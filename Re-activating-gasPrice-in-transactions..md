@@ -6,7 +6,7 @@ To start we should figure out how quorum initially took out gas pricing, and a b
 
 To start we want to know where the raw transaction is initially constructed, and make sure that the default behavior of setting gasPrice is not being set to 0.
 
-We can then understand that rawTx in accounts/abi/bind/base.go is the transaction that is being constructed to be then signed and sent the txpool. 
+We can then understand that rawTx in accounts/abi/bind/base.go is the transaction that is being constructed to be then signed and sent to the txpool. 
 
 Already we can see that gasPrice was set to nil so we'll change that back to be equal to the value of gasPrice.
 
