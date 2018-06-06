@@ -2,9 +2,9 @@
 Note:
 The changes should be iterative starting from a fresh version v1.2.1 of Eximchain/quorum.
 Things to look at:
-To start we should figure out how quorum initially took out gas pricing, and a basic outline of all the changes made can be found in jpmorganchase/quorum commit "9bb4635f708855001fa2a5bfebf66b7e98c0035d". Roughly put, jpmorganchase really went the extra mile in disabling gaspricing by not only in the construction of transactions but put additional case statements peppered throughout to ensure that any transaction with gasPricing cannot go through.
+To start, we should figure out how quorum initially took out gas pricing. A basic outline of all the changes made can be found in jpmorganchase/quorum commit "9bb4635f708855001fa2a5bfebf66b7e98c0035d". Roughly put, jpmorganchase really went the extra mile in disabling gasPricing by not only with the construction of transactions but by peppering additional case statements throughout, ensuring that any transaction with any amount of gasPricing cannot go through.
 
-To start we want to know where the raw transaction is initially constructed, and make sure that the default behavior of setting gasPrice is not being set to 0.
+To start, we want to know where the raw transaction is initially constructed, and make sure the default gasPrice in the raw transaction is not being set to 0.
 
 We can then understand that rawTx in accounts/abi/bind/base.go is the transaction that is being constructed to be then signed and sent to the txpool. 
 
@@ -21,9 +21,10 @@ As shown in accounts/abi/bind/base.go:
 -		rawTx = types.NewTransaction(nonce, c.address, value, gasLimit, nil, input)
  	}
 ```
-Now, we then want to also check functions NewContractCreation, and NewTransaction to make sure it can even handle the parameter gasPrice properly.
+Now, we then want to also check functions NewContractCreation and NewTransaction to make sure the functions can  handle the parameter gasPrice properly.
+
 We look for where these functions are defined in core/types/transaction.go
-where we find the function NewTransaction is what is used to construct the transactions.
+where we find the function NewTransaction is used to construct the transactions.
 
 ```
 func NewTransaction(nonce uint64, to common.Address, amount, gasLimit, gasPrice *big.Int, data []byte) *Transaction {
@@ -54,4 +55,4 @@ func NewTransaction(nonce uint64, to common.Address, amount, gasLimit, gasPrice 
 }
 ```
 
-Here we then add back the check for gasPrice, so our gasPrice is properly being set in our raw transaction before it is sent out to other nodes or put in to the pending pool by using txpool api. Also, this serves as an example of how the jpmorgan group initially went out of their way to make sure gasPrice did not work. It was enough to set gasPrice parameter to nil they also went ahead and deleted the gasPrice check. 
+We then add back the check for gasPrice, so our gasPrice is properly being set in our raw transaction before it is sent out to other nodes or put in to the pending pool by using txpool api. Also, this serves as an example of how the jpmorgan group initially went out of their way to make sure gasPrice did not work. It was enough to set gasPrice parameter to nil they also went ahead and deleted the gasPrice check. 
