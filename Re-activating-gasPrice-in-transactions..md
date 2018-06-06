@@ -38,4 +38,12 @@ So for now we simply we re-add that part of the struct back in.
  		ForceJit:                ctx.GlobalBool(VMForceJitFlag.Name),
 + 		GasPrice:                common.String2Big(ctx.GlobalString(GasPriceFlag.Name)), 
 ```
-Obviously, now we will run in to some issues compiling this code because we still have not modified our original struct. Which is exactly what we will do next
+Obviously, now we will run in to some issues compiling this code because we still have not modified our original config struct.
+We can find the struct declaration in eth/backend.go, and add the following 
+```
+...
+	EnableJit bool
+	ForceJit  bool
++	GasPrice  *big.Int
+...
+```
