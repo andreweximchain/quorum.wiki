@@ -2,7 +2,7 @@
 Note:
 The changes should be iterative starting from a fresh version v1.2.1 of Eximchain/quorum.
 Things to look at:
-To start we should figure out how quorum initially took out gas pricing, and a basic outline of all the changes made can be found in jpmorganchase/quorum commit "9bb4635f708855001fa2a5bfebf66b7e98c0035d". Roughly, put they really went the extra mile in disabling gaspricing by not only in the construction of transactions but put additional case statements peppered throughout to ensure that any transaction with gasPricing cannot go through.
+To start we should figure out how quorum initially took out gas pricing, and a basic outline of all the changes made can be found in jpmorganchase/quorum commit "9bb4635f708855001fa2a5bfebf66b7e98c0035d". Roughly put, jpmorganchase really went the extra mile in disabling gaspricing by not only in the construction of transactions but put additional case statements peppered throughout to ensure that any transaction with gasPricing cannot go through.
 
 That being said, now we first want to know where the raw transaction is initially constructed, and make sure that the default behavior of setting gasPrice is set to 0.
 
