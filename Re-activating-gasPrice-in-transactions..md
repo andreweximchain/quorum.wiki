@@ -10,6 +10,8 @@ We can then understand that rawTx in accounts/abi/bind/base.go is the transactio
 
 Already we can see that gasPrice was set to nil so we'll change that back to be equal to the value of gasPrice.
 
+
+
 As shown in accounts/abi/bind/base.go:
 
 ```
@@ -56,3 +58,36 @@ func NewTransaction(nonce uint64, to common.Address, amount, gasLimit, gasPrice 
 ```
 
 We then add back the check for gasPrice, so our gasPrice is properly being set in our raw transaction before it is sent out to other nodes or put in to the pending pool by using txpool api. Also, this serves as an example of how the jpmorgan group initially went out of their way to make sure gasPrice did not work. It was enough to set gasPrice parameter to nil they also went ahead and deleted the gasPrice check. 
+
+Another place we need to look out for is the api for our transactions because the initial Quorum changes made sure to even in the go api to ensure gasPrice of 0 we need to absolutely make sure that it is not being set to 0 there too.
+so in common/registrar/ethreg/api.go:
+We need to first add variable price back in to our Transact function
+```
+...
+ 		gas              *big.Int
++		price            *big.Int
+ 		data             []byte
+...
+```
+Make sure it being used properly
+```
+...
++	if len(gasPriceStr) == 0 {
++		price = big.NewInt(10000000000000)
++	} else {
++		price = common.Big(gasPriceStr)
++	}
+...
+```
+Then make sure in the contractCreation again that nil isn't being passed through but the price we just set.
+```
+...
+if contractCreation {
+-		tx = types.NewContractCreation(nonce, value, gas, nil, data)
++		tx = types.NewContractCreation(nonce, value, gas, price, data)
+ 	} else {
+-		tx = types.NewTransaction(nonce, to, value, gas, nil, data)
++		tx = types.NewTransaction(nonce, to, value, gas, price, data)
+ 	}
+...
+```
