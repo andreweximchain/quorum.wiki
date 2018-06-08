@@ -37,7 +37,7 @@ func NewTransaction(nonce uint64, to common.Address, amount, gasLimit, gasPrice 
 		Payload:      data,
 		Amount:       new(big.Int),
 		GasLimit:     new(big.Int),
-		Price:        new(big.Int),
+		Price:        new(big.Int).Set(gasPrice),
 		R:            new(big.Int),
 		S:            new(big.Int),
 	}
